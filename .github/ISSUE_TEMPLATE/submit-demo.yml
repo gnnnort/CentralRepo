@@ -1,5 +1,6 @@
-name: Submit a Demo
-description: Submit your GitHub demo to the STU Demo Hub
+# website-submission-contract: 2
+name: Submit or update a demo
+description: Propose a new demo or changes to an existing STU Demo Hub project
 title: "Demo Submission: "
 labels:
   - demo-submission
@@ -12,7 +13,26 @@ body:
 
         Thanks for contributing to the STU Demo Hub.
 
-        Fill in the information below to register your demo.
+        Register an existing GitHub repository or propose changes to an existing demo.
+        Submitting this issue does not publish a project. A maintainer must review it
+        and apply demo-submission, then approved, before the catalog can change.
+        Do not include secrets or credentials. Use plain text without Markdown headings.
+
+  - type: input
+    id: submission-type
+    attributes:
+      label: Submission Type
+      description: Enter New project or Update existing project.
+      value: New project
+    validations:
+      required: true
+
+  - type: input
+    id: original-demo-id
+    attributes:
+      label: Original Demo ID
+      description: Required only for updates. Keep the existing catalog ID even if the name or repository changes.
+      placeholder: fabric-demo-poc
 
   - type: input
     id: demo-name
@@ -48,19 +68,12 @@ body:
       description: Paste a link to the demo video if one exists.
       placeholder: https://example.com/video
 
-  - type: dropdown
+  - type: input
     id: solution-area
     attributes:
       label: Solution Area
-      description: Which solution area best fits this demo?
-      options:
-        - Data and AI
-        - Apps and AI
-        - Security
-        - Modern Work
-        - Azure
-        - Developer
-        - Other
+      description: "Use Data & AI, Apps and AI, Security, Modern Work, Azure, Developer, or Other. Website submissions prefill this value."
+      placeholder: Data & AI
     validations:
       required: true
 

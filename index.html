@@ -1,830 +1,1101 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-SG">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>STU Demo Hub</title>
-
+  <meta name="theme-color" content="#4a61c0">
+  <meta name="description" content="Discover demos, find your next spark, and build on ideas from the STU community.">
+  <title>STU Demo Hub | Small island. Big possibilities.</title>
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      --paper: #ffffff;
+      --surface: #ffffff;
+      --wash: #f6f7fc;
+      --ink: #293044;
+      --muted: #535f7a;
+      --primary: #4a61c0;
+      --primary-dark: #364ca3;
+      --primary-wash: #edf0fc;
+      --line: #dce0eb;
+      --radius: 4px;
     }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
     body {
-      font-family: Arial, sans-serif;
       margin: 0;
-      background: #f6f8fa;
-      color: #1f2328;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-
-    /* Page container */
-
-    .container {
-      max-width: 1200px;
-      margin: auto;
-      padding: 40px 20px 60px;
+    button, input, select, textarea { font: inherit; }
+    button, a, input, select { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 4px;
     }
-
-    /* Header */
-
-    .header {
-      margin-bottom: 32px;
+    svg { display: block; flex-shrink: 0; }
+    [hidden] { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
-
-    .header h1 {
-      margin: 0 0 8px;
-      font-size: 34px;
+    .skip-link {
+      position: absolute;
+      top: -80px;
+      left: 20px;
+      z-index: 5;
+      padding: 10px 18px;
+      background: var(--ink);
+      color: white;
+      border-radius: var(--radius);
     }
-
-    .subtitle {
+    .skip-link:focus { top: 12px; }
+    .shell { width: min(1144px, calc(100% - 80px)); margin-inline: auto; }
+    .site-header, .hero-band { background: var(--wash); }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 144px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark { width: 40px; height: 40px; }
+    .brand-title { display: block; font-size: 23px; font-weight: 700; letter-spacing: -.5px; line-height: 1.25; }
+    .brand-subtitle { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .header-nav { display: flex; align-items: center; gap: 32px; }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .nav-link:hover { color: var(--primary-dark); text-decoration: underline; }
+    .nav-github { border: 1px solid var(--primary); border-radius: var(--radius); padding: 9px 15px; background: var(--primary); color: white; }
+    .nav-github:hover { background: var(--primary-dark); color: white; text-decoration: none; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      align-items: center;
+      gap: 64px;
+      padding-block: 48px 88px;
+    }
+    .brand-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+    .hero h1 {
       margin: 0;
-      color: #656d76;
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -.022em;
+      line-height: 1.125;
+    }
+    .hero h1 span { color: inherit; }
+    .hero-description { max-width: 520px; margin: 24px 0 36px; color: var(--muted); font-size: 17px; line-height: 1.55; }
+    .hero-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 48px;
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      background: var(--primary);
+      color: white;
+      padding: 11px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .18s;
+    }
+    .hero-action:hover { background: var(--primary-dark); }
+    .community-note { display: flex; align-items: center; gap: 8px; margin: 20px 0 0; color: var(--muted); font-size: 13px; }
+    .community-note svg { color: var(--primary); }
+    .demo-art { min-width: 0; }
+    .demo-art > svg { width: 100%; height: auto; }
+    .collection { padding-block: 88px 96px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
+    .section-heading h2 { margin: 0; font-size: 40px; line-height: 1.2; letter-spacing: -.022em; font-weight: 600; }
+    .collection-note { margin: 0 0 3px; color: var(--muted); font-size: 14px; }
+    .controls { padding: 24px 24px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--wash); }
+    .control-row { display: grid; grid-template-columns: 1fr 260px; gap: 24px; }
+    label { display: block; margin-bottom: 8px; color: var(--ink); font-size: 14px; font-weight: 600; }
+    .search-field { position: relative; }
+    .search-field svg { position: absolute; top: 16px; left: 15px; color: var(--muted); pointer-events: none; }
+    input, select {
+      width: 100%;
+      height: 48px;
+      border: 1px solid #aeb5c8;
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
       font-size: 16px;
     }
-
-    /* Search and filters */
-
-    .controls {
-      background: white;
-      border: 1px solid #d0d7de;
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 24px;
-    }
-
-    .control-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .search-wrapper {
-      flex: 1;
-      min-width: 250px;
-    }
-
-    .filter-wrapper {
-      min-width: 220px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 7px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #57606a;
-    }
-
-    input,
-    select {
-      width: 100%;
-      padding: 11px 12px;
-
-      border: 1px solid #d0d7de;
-      border-radius: 6px;
-
-      background: white;
-      color: #24292f;
-
-      font-size: 14px;
-    }
-
-    input:focus,
-    select:focus {
-      outline: 2px solid #0969da;
-      outline-offset: -1px;
-      border-color: #0969da;
-    }
-
-    /* Results bar */
-
-    .results-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-
-      gap: 12px;
-
-      margin-top: 16px;
-    }
-
-    #result-count {
-      color: #656d76;
-      font-size: 14px;
-    }
-
-    .clear-button {
-      background: transparent;
-      border: 0;
-      color: #0969da;
-      cursor: pointer;
-
-      font-size: 14px;
-      font-weight: 600;
-
-      padding: 6px;
-    }
-
-    .clear-button:hover {
-      text-decoration: underline;
-    }
-
-    /* Demo grid */
-
-    #demos {
-      display: grid;
-
-      grid-template-columns:
-        repeat(auto-fit, minmax(300px, 1fr));
-
-      gap: 20px;
-    }
-
-    /* Demo card */
-
+    input { padding: 11px 15px 11px 43px; }
+    input::placeholder { color: #626c83; opacity: 1; }
+    select { padding: 10px 32px 10px 14px; }
+    input:focus, select:focus { border-color: var(--primary); background: white; }
+    input:disabled, select:disabled { opacity: .6; }
+    .results-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 20px; padding-top: 12px; }
+    .results-left { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+    #result-count { color: var(--muted); font-size: 13px; }
+    .clear-button { min-height: 44px; border: 0; background: transparent; color: var(--primary); padding: 4px 0; font-size: 13px; font-weight: 600; }
+    .clear-button:hover:not(:disabled) { text-decoration: underline; }
+    .clear-button:disabled { color: #8990a3; }
+    .metadata-note { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
+    .metadata-note::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+    .metadata-note[data-state="partial"]::before { background: #9c6c20; }
+    #demos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
     .demo-card {
-      background: white;
-
-      padding: 22px;
-
-      border-radius: 10px;
-      border: 1px solid #d0d7de;
-
       display: flex;
       flex-direction: column;
-
-      min-height: 280px;
-
-      transition:
-        transform 0.15s ease,
-        box-shadow 0.15s ease;
+      min-width: 0;
+      padding: 28px 24px 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: border-color .18s, box-shadow .18s;
     }
-
-    .demo-card:hover {
-      transform: translateY(-2px);
-
-      box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.08);
-    }
-
-    .solution-area {
-      display: inline-block;
-
-      align-self: flex-start;
-
-      background: #ddf4ff;
-      color: #0969da;
-
-      padding: 5px 9px;
-
-      border-radius: 20px;
-
-      font-size: 12px;
-      font-weight: 600;
-
-      margin-bottom: 14px;
-    }
-
-    .demo-card h2 {
-      margin: 0 0 10px;
-      font-size: 21px;
-    }
-
-    .description {
-      color: #57606a;
-
-      line-height: 1.5;
-
-      margin: 0 0 16px;
-    }
-
-    .owner {
-      font-size: 13px;
-      color: #656d76;
-
-      margin-bottom: 14px;
-    }
-
-    /* Tags */
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-
-      gap: 6px;
-
-      margin-bottom: 20px;
-    }
-
-    .tag {
-      background: #f6f8fa;
-      border: 1px solid #d0d7de;
-
-      color: #57606a;
-
-      padding: 4px 8px;
-
-      border-radius: 20px;
-
-      font-size: 12px;
-    }
-
-    /* Card actions */
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-
-      gap: 10px;
-
-      margin-top: auto;
-    }
-
+    .demo-card:hover { border-color: #8d9bd2; box-shadow: 0 4px 16px #2930440a; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .card-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); background: var(--primary-wash); color: var(--primary); }
+    .card-icon[data-area="Azure"] { background: #e9f4f4; color: #286879; }
+    .solution-area { padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--muted); font-size: 12px; font-weight: 500; }
+    .demo-card h3 { margin: 0 0 12px; font-size: 23px; line-height: 1.35; letter-spacing: -.02em; font-weight: 600; }
+    .demo-card h3 a { text-decoration: none; overflow-wrap: anywhere; }
+    .demo-card h3 a:hover { color: var(--primary); }
+    .description { min-height: 68px; margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+    .tag { padding: 3px 8px; border-radius: var(--radius); background: var(--wash); color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+    .card-bottom { margin-top: auto; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .owner { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--primary-wash); color: var(--primary); font-size: 12px; font-weight: 600; }
+    .meta-label { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; }
+    .owner-name, .date-value { color: var(--ink); font-size: 12px; font-weight: 500; }
+    .date-value { display: inline-flex; align-items: center; gap: 5px; }
+    .date-unavailable { color: #6e614b; }
+    .repo-date time { white-space: nowrap; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .edit-project { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-top: 8px; padding: 8px 0; border: 0; background: transparent; color: var(--primary); font-size: 13px; font-weight: 500; }
+    .edit-project:hover { text-decoration: underline; }
+    .edit-project:disabled { color: #747d93; text-decoration: none; }
     .button {
-      display: inline-block;
-
-      text-decoration: none;
-
-      padding: 9px 13px;
-
-      border-radius: 6px;
-
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      background: var(--primary);
+      color: white;
       font-size: 14px;
       font-weight: 600;
+      line-height: 1.5;
+      text-decoration: none;
+      transition: background .18s;
     }
-
-    .repo-link {
-      background: #24292f;
-      color: white;
+    .repo-link { flex: 1; }
+    .repo-link:hover { background: var(--primary-dark); }
+    .video-link { border-color: var(--primary); background: white; color: var(--primary); }
+    .video-link:hover { background: var(--primary-wash); }
+    .disabled-link { background: #eef0f5; color: #747d93; }
+    .state-panel { grid-column: 1 / -1; padding: 56px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--wash); text-align: center; }
+    .state-icon { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 20px; border-radius: var(--radius); background: var(--primary-wash); color: var(--primary); }
+    .state-panel h3 { margin: 0 0 12px; font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+    .state-panel p { margin: 0 auto 24px; max-width: 450px; color: var(--muted); font-size: 16px; }
+    .spinner { width: 22px; height: 22px; border: 2px solid #c1caec; border-top-color: var(--primary); border-radius: 50%; animation: spin .8s linear infinite; }
+    .site-footer { background: var(--wash); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; min-height: 112px; padding-block: 28px; color: var(--muted); font-size: 12px; }
+    .footer-brand { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 14px; font-weight: 600; }
+    body:has(.project-dialog[open]) { overflow: hidden; }
+    .project-dialog { width: min(736px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 0; border-radius: 8px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px #29304440; }
+    .project-dialog::backdrop { background: #20283e99; }
+    .dialog-layout { display: flex; flex-direction: column; max-height: calc(100dvh - 48px); }
+    .dialog-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 26px 32px 22px; border-bottom: 1px solid var(--line); }
+    .dialog-kicker { margin: 0 0 6px; color: var(--primary); font-size: 12px; font-weight: 600; }
+    .dialog-header h2 { margin: 0; font-size: 26px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+    .dialog-close { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -12px 0 0; padding: 0; border: 0; border-radius: var(--radius); background: transparent; color: var(--muted); font-size: 28px; }
+    .dialog-close:hover { background: var(--wash); color: var(--primary); }
+    .dialog-body { overflow-y: auto; overscroll-behavior: contain; padding: 24px 32px 28px; }
+    .dialog-intro { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .submission-steps { display: flex; gap: 24px; margin: 0 0 24px; padding: 0; list-style: none; color: var(--muted); font-size: 12px; }
+    .submission-steps li[aria-current="step"] { color: var(--primary); font-weight: 600; }
+    .project-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .field-wide { grid-column: 1 / -1; }
+    .project-fields input { padding: 11px 13px; }
+    .project-fields textarea { display: block; width: 100%; min-height: 112px; resize: vertical; padding: 11px 13px; border: 1px solid #aeb5c8; border-radius: var(--radius); background: white; color: var(--ink); font-size: 16px; }
+    .project-fields textarea:focus { border-color: var(--primary); }
+    .optional-label { color: var(--muted); font-size: 12px; font-weight: 400; }
+    .field-help { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .field-error { margin: 6px 0 0; color: #a02b36; font-size: 12px; }
+    .project-fields [aria-invalid="true"] { border-color: #b62d3d; }
+    .form-errors { margin-bottom: 20px; padding: 14px 16px; border-left: 3px solid #b62d3d; background: #fff3f4; color: #842532; font-size: 13px; }
+    .form-errors ul { margin: 8px 0 0; padding-left: 18px; }
+    .form-errors a { text-decoration: underline; }
+    .original-project { margin: 0 0 20px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--wash); color: var(--muted); font-size: 12px; }
+    .original-project code { color: var(--ink); overflow-wrap: anywhere; }
+    .submission-setup { margin-top: 24px; padding: 16px; border-left: 3px solid var(--primary); background: var(--wash); color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .submission-setup[data-state="blocked"], .submission-setup[data-state="error"] { border-left-color: #9c6c20; background: #fff9ec; }
+    .submission-setup strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 13px; }
+    .submission-setup p { margin: 0; }
+    .submission-setup details { margin-top: 10px; }
+    .submission-setup ul { margin: 8px 0 0; padding-left: 18px; }
+    .text-button { min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: var(--primary); font-size: 12px; font-weight: 600; text-decoration: underline; }
+    .dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; padding: 20px 32px; border-top: 1px solid var(--line); background: white; }
+    .dialog-actions .secondary-button { border-color: #aeb5c8; background: white; color: var(--primary); }
+    .dialog-actions .secondary-button:hover { background: var(--wash); }
+    .dialog-actions .button:disabled { background: #e7eaf3; color: #626c83; }
+    .proposal-summary { margin: 0; }
+    .proposal-summary > div { display: grid; grid-template-columns: 135px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .proposal-summary dt { color: var(--muted); }
+    .proposal-summary dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .proposal-copy { margin-top: 20px; color: var(--muted); font-size: 12px; }
+    .proposal-copy textarea { display: block; width: 100%; min-height: 180px; margin-top: 12px; padding: 12px; border: 1px solid #aeb5c8; border-radius: var(--radius); color: var(--ink); background: var(--wash); font-family: monospace; font-size: 12px; resize: vertical; }
+    .proposal-note { margin: 20px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 1100px) {
+      .shell { width: calc(100% - 56px); }
+      .hero { gap: 36px; padding-block: 32px 72px; }
+      .hero h1 { font-size: 54px; }
+      .demo-card { padding: 24px 20px; }
+      #demos { gap: 20px; }
+      .collection-note { max-width: 210px; text-align: right; }
     }
-
-    .repo-link:hover {
-      background: #444c56;
+    @media (max-width: 900px) {
+      #demos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .header-inner { min-height: 112px; }
+      .hero h1 { font-size: 46px; }
+      .hero-description { font-size: 16px; }
+      .control-row { grid-template-columns: 1fr 220px; }
+      .section-heading h2 { font-size: 36px; }
     }
-
-    .video-link {
-      background: #0969da;
-      color: white;
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 40px; }
+      .hero-description { max-width: 540px; }
+      .demo-art { width: min(100%, 480px); justify-self: center; }
     }
-
-    .video-link:hover {
-      background: #0550ae;
+    @media (max-width: 600px) {
+      .shell { width: calc(100% - 48px); }
+      .header-inner { min-height: 96px; gap: 12px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .brand { gap: 10px; }
+      .brand-title { font-size: 18px; }
+      .brand-subtitle { font-size: 11px; }
+      .header-nav { gap: 0; }
+      .nav-explore { display: none; }
+      .nav-source { display: none; }
+      .nav-github { padding: 9px 12px; font-size: 14px; }
+      .hero { gap: 32px; padding-block: 24px 56px; }
+      .hero h1 { font-size: 40px; line-height: 1.2; }
+      .hero-description { margin-block: 24px 32px; font-size: 16px; line-height: 1.5; }
+      .hero-action { width: 100%; min-height: 56px; }
+      .community-note { margin-top: 20px; font-size: 12px; }
+      .collection { padding-block: 56px 64px; }
+      .section-heading { align-items: flex-start; margin-bottom: 28px; }
+      .section-heading h2 { font-size: 32px; line-height: 1.25; }
+      .collection-note { display: none; }
+      .controls { padding: 20px 16px 16px; }
+      .control-row { grid-template-columns: 1fr; gap: 20px; }
+      .results-bar { gap: 0 12px; }
+      .metadata-note { margin-bottom: 4px; }
+      #demos { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
+      .demo-card { padding: 24px; }
+      .description { min-height: 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 12px; min-height: 144px; }
+      .project-dialog, .dialog-layout { max-height: calc(100dvh - 24px); }
+      .dialog-header { padding: 22px 24px 18px; }
+      .dialog-header h2 { font-size: 23px; }
+      .dialog-body { padding: 20px 24px 24px; }
+      .project-fields { grid-template-columns: 1fr; }
+      .dialog-actions { padding: 16px 24px; gap: 8px; }
+      .dialog-actions .button { flex: 1; }
+      .dialog-actions #github-draft-link, .dialog-actions #github-unavailable { flex-basis: 100%; }
+      .proposal-summary > div { grid-template-columns: 1fr; gap: 5px; }
     }
-
-    /* Messages */
-
-    .message {
-      grid-column: 1 / -1;
-
-      background: white;
-
-      padding: 30px;
-
-      border: 1px solid #d0d7de;
-      border-radius: 10px;
-
-      text-align: center;
-
-      color: #656d76;
+    @media (max-width: 360px) {
+      .brand-mark { width: 30px; height: 30px; }
+      .brand-title { font-size: 17px; }
+      .brand-subtitle { display: none; }
+      .hero h1 { font-size: 36px; }
+      .demo-card { padding: 20px; }
     }
-
-    /* Mobile */
-
-    @media (max-width: 650px) {
-
-      .container {
-        padding: 25px 15px 40px;
-      }
-
-      .header h1 {
-        font-size: 27px;
-      }
-
-      .control-row {
-        flex-direction: column;
-      }
-
-      .search-wrapper,
-      .filter-wrapper {
-        width: 100%;
-        min-width: 0;
-      }
-
-      #demos {
-        grid-template-columns: 1fr;
-      }
-
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
-
 </head>
-
 <body>
+  <a class="skip-link" href="#collection">Skip to demos</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#" aria-label="STU Demo Hub home">
+        <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true">
+          <rect width="42" height="42" rx="4" fill="#4a61c0"/>
+          <path d="m14 14-7 7 7 7m14-14 7 7-7 7m-5-17-4 20" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span><span class="brand-title">STU Demo Hub</span><span class="brand-subtitle">Ideas without borders</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a class="nav-link nav-explore" href="#collection">Explore demos</a>
+        <a class="nav-link nav-source" href="https://github.com/gnnnort/CentralRepo" target="_blank" rel="noopener noreferrer">
+          GitHub <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <button class="nav-link nav-github" id="add-project" type="button" aria-haspopup="dialog">Add project</button>
+      </nav>
+    </div>
+  </header>
 
-  <div class="container">
-
-    <!-- Header -->
-
-    <div class="header">
-
-      <h1>STU Demo Hub</h1>
-
-      <p class="subtitle">
-        Discover demos created by the STU community.
-      </p>
-
+  <main>
+    <div class="hero-band">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Small island.<br><span>Big possibilities.</span></h1>
+        <p class="hero-description">Explore demos from the STU community. Find your next spark, share what works, and build something that matters.</p>
+        <a class="hero-action" href="#collection">Discover the demos <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <p class="community-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v3"/></svg>Community-built. Ready to inspire.</p>
+      </div>
+      <div class="demo-art">
+        <svg viewBox="0 0 540 390" fill="none" aria-hidden="true">
+          <circle cx="290" cy="184" r="151" fill="#eceffb"/>
+          <path d="M18 354h504" stroke="#bcc6eb" stroke-width="30" stroke-linecap="round"/>
+          <rect x="57" y="79" width="400" height="249" rx="6" fill="white" stroke="#293044" stroke-width="1.5"/>
+          <path d="M57 113h400" stroke="#293044" stroke-width="1.5"/>
+          <circle cx="75" cy="96" r="3" fill="#4a61c0"/><circle cx="88" cy="96" r="3" fill="#bcc6eb"/><circle cx="101" cy="96" r="3" fill="#bcc6eb"/>
+          <path d="M308 96h128" stroke="#dce0eb" stroke-width="5" stroke-linecap="round"/>
+          <rect x="80" y="138" width="159" height="164" rx="4" fill="#f6f7fc"/>
+          <path d="m135 188-20 20 20 20m45-40 20 20-20 20m-14-48-13 56" stroke="#4a61c0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M113 263h92m-75 13h57" stroke="#bcc6eb" stroke-width="5" stroke-linecap="round"/>
+          <rect x="264" y="143" width="112" height="10" rx="3" fill="#293044"/>
+          <path d="M264 172h162m-162 15h133" stroke="#bcc6eb" stroke-width="5" stroke-linecap="round"/>
+          <rect x="264" y="212" width="48" height="40" rx="3" fill="#edf0fc"/><rect x="321" y="212" width="48" height="40" rx="3" fill="#edf0fc"/><rect x="378" y="212" width="48" height="40" rx="3" fill="#edf0fc"/>
+          <path d="m279 232 6 6 12-13m34 7h28m-14-10v20m45-17 13 7-13 7z" stroke="#4a61c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="264" y="272" width="97" height="29" rx="3" fill="#4a61c0"/><path d="M282 286h60" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          <rect x="336" y="27" width="166" height="92" rx="4" fill="white" stroke="#293044" stroke-width="1.5"/>
+          <circle cx="365" cy="57" r="14" fill="#e4f5ef"/><path d="m362 50 9 7-9 7z" fill="#23826a"/>
+          <path d="M392 53h86m-86 12h62" stroke="#bcc6eb" stroke-width="4" stroke-linecap="round"/>
+          <text x="351" y="98" fill="#293044" font-size="12" font-family="Arial, sans-serif">Ideas in action</text>
+          <rect x="17" y="270" width="183" height="77" rx="4" fill="white" stroke="#293044" stroke-width="1.5"/>
+          <circle cx="45" cy="296" r="10" fill="#4a61c0"/><circle cx="61" cy="296" r="10" fill="#bcc6eb" stroke="white" stroke-width="2"/><circle cx="77" cy="296" r="10" fill="#77c2ad" stroke="white" stroke-width="2"/>
+          <text x="32" y="329" fill="#293044" font-size="13" font-family="Arial, sans-serif">Built to share.</text>
+          <path d="M457 163h40v60m-8-8 8 8 8-8" stroke="#4a61c0" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <path d="m35 182 6-6 6 6-6 6z" fill="#4a61c0"/><circle cx="485" cy="292" r="5" fill="#77c2ad"/>
+        </svg>
+      </div>
+    </section>
     </div>
 
-
-    <!-- Search and filters -->
-
-    <div class="controls">
-
-      <div class="control-row">
-
-        <div class="search-wrapper">
-
-          <label for="search">
-            Search demos
-          </label>
-
-          <input
-            id="search"
-            type="text"
-            placeholder="Search by name, technology, owner..."
-          >
-
+    <section class="shell collection" id="collection" aria-labelledby="collection-title">
+      <div class="section-heading">
+        <h2 id="collection-title">Find your next spark</h2>
+        <p class="collection-note" id="collection-summary">Good ideas are better when shared.</p>
+      </div>
+      <div class="controls" role="search" aria-label="Find community demos">
+        <div class="control-row">
+          <div>
+            <label for="search">Search demos</label>
+            <div class="search-field">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+              <input id="search" type="search" placeholder="Search by name, technology, or owner..." autocomplete="off" disabled>
+            </div>
+          </div>
+          <div>
+            <label for="solution-filter">Solution area</label>
+            <select id="solution-filter" disabled><option value="all">All solution areas</option></select>
+          </div>
         </div>
-
-
-        <div class="filter-wrapper">
-
-          <label for="solution-filter">
-            Solution Area
-          </label>
-
-          <select id="solution-filter">
-
-            <option value="all">
-              All Solution Areas
-            </option>
-
-          </select>
-
+        <div class="results-bar">
+          <div class="results-left">
+            <span id="result-count" role="status" aria-live="polite">Loading demos...</span>
+            <button id="clear-filters" class="clear-button" type="button" disabled>Clear filters</button>
+          </div>
+          <span class="metadata-note" id="metadata-status" role="status" aria-live="polite" title="Actual repository metadata from GitHub. Successful lookups are cached on this browser for up to one hour.">Repository dates from GitHub</span>
         </div>
-
       </div>
-
-
-      <div class="results-bar">
-
-        <span id="result-count">
-          Loading demos...
-        </span>
-
-        <button
-          id="clear-filters"
-          class="clear-button"
-          type="button"
-        >
-          Clear filters
-        </button>
-
+      <div id="demos" aria-busy="true">
+        <div class="state-panel" role="status"><span class="state-icon"><span class="spinner"></span></span><h3>A little inspiration is on its way.</h3><p>Loading demos from the community collection...</p></div>
       </div>
-
+      <noscript><div class="state-panel"><h3>JavaScript is needed to explore demos.</h3><p>Enable JavaScript to load the collection, search, and see repository dates.</p></div></noscript>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span class="footer-brand"><span class="brand-dot"></span>STU Demo Hub</span>
+      <span>From the little red dot. For the next big idea.</span>
+      <span>Built on curiosity. Shared with the community.</span>
     </div>
+  </footer>
 
-
-    <!-- Demo cards -->
-
-    <div id="demos">
-
-      <div class="message">
-        Loading demos...
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-title" aria-describedby="project-intro">
+    <div class="dialog-layout">
+      <header class="dialog-header">
+        <div><p class="dialog-kicker">Community contributions</p><h2 id="project-title">Add a project</h2></div>
+        <button class="dialog-close" type="button" data-close-project aria-label="Close project form">&times;</button>
+      </header>
+      <div class="dialog-body">
+        <p class="dialog-intro" id="project-intro">Register an existing GitHub repository, not source files. Review your details here, then sign in and submit on GitHub. A maintainer must approve the proposal before it appears in the hub.</p>
+        <ol class="submission-steps" aria-label="Submission steps"><li id="details-step" aria-current="step">1. Project details</li><li id="github-step">2. GitHub review</li></ol>
+        <p class="original-project" id="original-project" hidden>Proposing changes to <code id="original-project-id"></code>. This stable ID will not change. Anyone can suggest an edit; this is not an owner-authenticated or immediate update.</p>
+        <form id="project-form" novalidate>
+          <div class="form-errors" id="project-errors" role="alert" tabindex="-1" hidden></div>
+          <div class="project-fields">
+            <div class="field-wide">
+              <label for="project-name">Demo name</label>
+              <input id="project-name" name="name" maxlength="100" required aria-describedby="project-name-error" autocomplete="off">
+              <p class="field-error" id="project-name-error" hidden></p>
+            </div>
+            <div class="field-wide">
+              <label for="project-description">Description</label>
+              <textarea id="project-description" name="description" maxlength="1200" required aria-describedby="project-description-help project-description-error" placeholder="What does this demo show, and what will someone learn?"></textarea>
+              <p class="field-help" id="project-description-help">Up to 1,200 characters. Use plain text without Markdown headings. Never include secrets or credentials.</p>
+              <p class="field-error" id="project-description-error" hidden></p>
+            </div>
+            <div class="field-wide">
+              <label for="project-repository">GitHub repository URL</label>
+              <input id="project-repository" name="repositoryUrl" type="url" maxlength="500" required placeholder="https://github.com/owner/repository" aria-describedby="project-repository-help project-repository-error" spellcheck="false">
+              <p class="field-help" id="project-repository-help">Use the repository's main HTTPS URL, not a file, issue, or branch. This form does not create or upload a repository.</p>
+              <p class="field-error" id="project-repository-error" hidden></p>
+            </div>
+            <div class="field-wide">
+              <label for="project-video">Demo video URL <span class="optional-label">(optional)</span></label>
+              <input id="project-video" name="videoUrl" type="url" maxlength="1500" placeholder="https://..." aria-describedby="project-video-error" spellcheck="false">
+              <p class="field-error" id="project-video-error" hidden></p>
+            </div>
+            <div>
+              <label for="project-solution">Solution area</label>
+              <select id="project-solution" name="solutionArea" required aria-describedby="project-solution-error">
+                <option value="">Select a solution area</option>
+                <option>Data &amp; AI</option><option>Apps and AI</option><option>Security</option><option>Modern Work</option><option>Azure</option><option>Developer</option><option>Other</option>
+                <option value="Data and AI" hidden>Data and AI (existing value)</option>
+              </select>
+              <p class="field-error" id="project-solution-error" hidden></p>
+            </div>
+            <div>
+              <label for="project-owner">Demo owner or team</label>
+              <input id="project-owner" name="owner" maxlength="80" required placeholder="GitHub username or team" aria-describedby="project-owner-error" autocomplete="off">
+              <p class="field-error" id="project-owner-error" hidden></p>
+            </div>
+            <div class="field-wide">
+              <label for="project-tags">Tags</label>
+              <input id="project-tags" name="tags" maxlength="300" required placeholder="Fabric, Power BI, Copilot" aria-describedby="project-tags-help project-tags-error">
+              <p class="field-help" id="project-tags-help">Separate 1 to 10 tags with commas. Each tag can contain up to 30 characters.</p>
+              <p class="field-error" id="project-tags-error" hidden></p>
+            </div>
+          </div>
+          <p class="proposal-note">Your draft stays in this page until you reload it. Canceling does not submit anything.</p>
+        </form>
+        <section id="project-review" aria-label="Review proposed project details" hidden>
+          <dl class="proposal-summary" id="proposal-summary"></dl>
+          <p class="proposal-note">Nothing has been submitted or published. Continue to GitHub, sign in if needed, review the prefilled issue, and submit it there. Maintainer approval is a separate step.</p>
+          <details class="proposal-copy"><summary>View or copy submission details</summary><label class="sr-only" for="proposal-markdown">Submission details in Markdown</label><textarea id="proposal-markdown" readonly spellcheck="false"></textarea></details>
+        </section>
+        <aside class="submission-setup" id="submission-setup" data-state="checking" aria-label="GitHub submission availability">
+          <div role="status" aria-live="polite"><strong id="submission-setup-title">Checking GitHub submission availability...</strong><p id="submission-setup-message">This read-only check does not create an issue or change GitHub settings.</p></div>
+          <details id="setup-checklist"><summary>Maintainer setup checklist</summary><ul><li>Enable GitHub Issues for this repository.</li><li>Deploy the matching website submission template and approval workflow.</li><li>Create the <code>demo-submission</code> and <code>approved</code> labels. Review an issue, apply <code>demo-submission</code>, then <code>approved</code>.</li></ul></details>
+          <button class="text-button" type="button" id="recheck-submission" hidden>Recheck GitHub setup</button>
+        </aside>
       </div>
-
+      <footer class="dialog-actions">
+        <button class="button secondary-button" type="button" data-close-project>Cancel</button>
+        <button class="button secondary-button" type="button" id="back-to-project" hidden>Back to details</button>
+        <button class="button" type="submit" form="project-form" id="review-project">Review proposal</button>
+        <button class="button" type="button" id="github-unavailable" disabled hidden>GitHub setup required</button>
+        <a class="button" id="github-draft-link" target="_blank" rel="noopener noreferrer" hidden>Continue on GitHub <span aria-hidden="true">&nearr;</span><span class="sr-only">(opens in a new tab)</span></a>
+      </footer>
     </div>
-
-  </div>
-
+  </dialog>
 
   <script>
-
-    /*
-      Store all demos here after
-      loading demos.json.
-    */
-
+    const searchInput = document.getElementById("search");
+    const solutionFilter = document.getElementById("solution-filter");
+    const resultCount = document.getElementById("result-count");
+    const clearFiltersButton = document.getElementById("clear-filters");
+    const demoContainer = document.getElementById("demos");
+    const metadataStatus = document.getElementById("metadata-status");
+    const repositoryDates = new Map();
+    const cachePrefix = "stu-repository-updated:v1:";
+    const cacheDuration = 60 * 60 * 1000;
+    const dateFormatter = new Intl.DateTimeFormat("en-SG", {
+      day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Singapore"
+    });
+    const calendarIcon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 11h16m-11 4h3"/></svg>';
+    const arrowIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+    const sparkIcon = '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5zM20 3v4m-2-2h4"/></svg>';
+    const cloudIcon = '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .8-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7Z"/><path d="m10 13 2-2 2 2m-2-2v7"/></svg>';
     let allDemos = [];
-
-
-    /*
-      Grab elements once so we can
-      reuse them.
-    */
-
-    const demoContainer =
-      document.getElementById("demos");
-
-    const searchInput =
-      document.getElementById("search");
-
-    const solutionFilter =
-      document.getElementById("solution-filter");
-
-    const resultCount =
-      document.getElementById("result-count");
-
-    const clearFiltersButton =
-      document.getElementById("clear-filters");
-
-
-    /*
-      Escape text before writing it
-      into HTML.
-
-      This is particularly useful because
-      future demo submissions will come
-      from other contributors.
-    */
+    let rateLimitReason = "";
+    const projectDialog = document.getElementById("project-dialog");
+    const projectForm = document.getElementById("project-form");
+    const projectReview = document.getElementById("project-review");
+    const projectFieldIds = {
+      name: "project-name", description: "project-description", repositoryUrl: "project-repository",
+      videoUrl: "project-video", solutionArea: "project-solution", owner: "project-owner", tags: "project-tags"
+    };
+    const projectAreas = ["Data & AI", "Data and AI", "Apps and AI", "Security", "Modern Work", "Azure", "Developer", "Other"];
+    const projectDrafts = new Map();
+    const submissionApi = "https://api.github.com/repos/gnnnort/CentralRepo";
+    let projectMode = "add";
+    let projectOriginalId = null;
+    let projectDraftKey = null;
+    let projectOpener = null;
+    let projectHandoff = null;
+    let submissionSetup = { state: "checking", message: "Checking the repository's submission setup." };
+    let submissionSetupRequest = null;
 
     function escapeHTML(value) {
-
-      return String(value ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-
+      return String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
     }
 
+    function readProjectFields() {
+      return Object.fromEntries(Object.keys(projectFieldIds).map(name =>
+        [name, document.getElementById(projectFieldIds[name]).value.trim()]));
+    }
 
-    /*
-      Populate the Solution Area dropdown
-      automatically from demos.json.
-
-      This means if you later introduce
-      another solution area, you don't
-      have to manually edit index.html.
-    */
-
-    function populateSolutionAreas(demos) {
-
-      const areas = [
-        ...new Set(
-          demos
-            .map(demo => demo.solutionArea)
-            .filter(Boolean)
-        )
-      ].sort();
-
-
-      areas.forEach(area => {
-
-        const option =
-          document.createElement("option");
-
-        option.value = area;
-        option.textContent = area;
-
-        solutionFilter.appendChild(option);
-
+    function fillProjectFields(fields) {
+      Object.entries(projectFieldIds).forEach(([name, id]) => {
+        const value = fields[name] ?? "";
+        document.getElementById(id).value = Array.isArray(value) ? value.join(", ") : value;
       });
-
     }
 
+    function canonicalProjectRepository(value) {
+      const message = "Use an HTTPS GitHub repository URL, such as https://github.com/owner/repository, not a file or branch.";
+      let url;
+      try { url = new URL(value); } catch { throw new Error(message); }
+      const parts = url.pathname.replace(/^\/+|\/+$/g, "").split("/");
+      if (url.protocol !== "https:" || url.hostname !== "github.com" ||
+          url.username || url.password || url.port || parts.length !== 2) throw new Error(message);
+      let owner, repository;
+      try { [owner, repository] = parts.map(decodeURIComponent); } catch { throw new Error(message); }
+      repository = repository.replace(/\.git$/i, "");
+      if (!/^[a-z0-9][a-z0-9-]{0,38}$/i.test(owner) ||
+          !/^[a-z0-9_.-]{1,100}$/i.test(repository) || [".", ".."].includes(repository)) throw new Error(message);
+      return `https://github.com/${owner}/${repository}`;
+    }
 
-    /*
-      Render the provided list of demos.
-    */
+    function validateProjectFields(fields, mode, originalId) {
+      const errors = {};
+      const data = { ...fields };
+      const limits = { name: 100, description: 1200, repositoryUrl: 500, videoUrl: 1500, solutionArea: 50, owner: 80, tags: 300 };
+      const labels = { name: "demo name", description: "description", repositoryUrl: "GitHub repository URL", solutionArea: "solution area", owner: "demo owner", tags: "tags" };
+      Object.entries(limits).forEach(([name, limit]) => {
+        const value = fields[name] || "";
+        if (name !== "videoUrl" && (!value || value === "_No response_")) errors[name] = `Enter ${labels[name]}.`;
+        else if (value.length > limit) errors[name] = `Use no more than ${limit.toLocaleString("en-SG")} characters.`;
+        else if (/^###(?:\s|$)/m.test(value)) errors[name] = "Use plain text without Markdown headings.";
+        else if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value)) errors[name] = "Remove unsupported control characters.";
+        else if (name !== "description" && /[\r\n\t]/.test(value)) errors[name] = "Use a single line without tabs.";
+      });
+      if (!["add", "edit"].includes(mode) ||
+          (mode === "edit" && (!originalId || allDemos.filter(demo => demo.id === originalId).length !== 1)) ||
+          (mode === "add" && originalId)) {
+        errors._form = "The original project could not be identified. Close this form, reload the collection, and try again.";
+      }
+      if (fields.repositoryUrl && !errors.repositoryUrl) {
+        try { data.repositoryUrl = canonicalProjectRepository(fields.repositoryUrl); }
+        catch (error) { errors.repositoryUrl = error.message; }
+      }
+      if (fields.videoUrl && !errors.videoUrl) {
+        const video = externalURL(fields.videoUrl);
+        if (!video || video.protocol !== "https:" || video.username || video.password) errors.videoUrl = "Enter an HTTPS video URL without embedded credentials, or leave this blank.";
+        else data.videoUrl = video.href;
+      }
+      if (fields.solutionArea && !projectAreas.includes(fields.solutionArea)) errors.solutionArea = "Choose one of the listed solution areas.";
+      const tags = (fields.tags || "").split(",").map(tag => tag.trim()).filter(Boolean);
+      if (!tags.length || tags.length > 10 || tags.some(tag => tag.length > 30)) errors.tags = "Enter 1 to 10 comma-separated tags, each no longer than 30 characters.";
+      data.tags = tags;
+      const slug = (fields.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (mode === "add" && fields.name && !slug) errors.name = "Include an English letter or number in the name for its catalog ID.";
+      const others = allDemos.filter(demo => mode !== "edit" || demo.id !== originalId);
+      if (others.some(demo => (mode === "add" && demo.id === slug) ||
+          String(demo.name).trim().toLowerCase() === (fields.name || "").toLowerCase())) {
+        errors.name = "Another project already uses this name or catalog ID. Use Edit project to propose changes to it.";
+      }
+      if (!errors.repositoryUrl && data.repositoryUrl &&
+          others.some(demo => parseRepository(demo.repositoryUrl).key === parseRepository(data.repositoryUrl).key)) {
+        errors.repositoryUrl = "This repository is already listed. Use Edit project on its card instead.";
+      }
+      return { data, errors };
+    }
+
+    function showProjectErrors(errors) {
+      Object.entries(projectFieldIds).forEach(([name, id]) => {
+        const field = document.getElementById(id);
+        const message = document.getElementById(`${id}-error`);
+        field.setAttribute("aria-invalid", errors[name] ? "true" : "false");
+        message.textContent = errors[name] || "";
+        message.hidden = !errors[name];
+      });
+      const summary = document.getElementById("project-errors");
+      summary.hidden = !Object.keys(errors).length;
+      summary.innerHTML = summary.hidden ? "" : `<strong>Please check your proposal.</strong><ul>${Object.entries(errors).map(([name, message]) =>
+        `<li>${projectFieldIds[name] ? `<a href="#${projectFieldIds[name]}">${escapeHTML(message)}</a>` : escapeHTML(message)}</li>`).join("")}</ul>`;
+    }
+
+    function saveProjectDraft() {
+      if (projectDraftKey) projectDrafts.set(projectDraftKey, readProjectFields());
+    }
+
+    function setProjectStep(reviewing) {
+      projectForm.hidden = reviewing;
+      projectReview.hidden = !reviewing;
+      document.getElementById("back-to-project").hidden = !reviewing;
+      document.getElementById("review-project").hidden = reviewing;
+      document.getElementById("project-title").textContent = reviewing ? "Review your proposal" : projectMode === "edit" ? "Propose a project edit" : "Add a project";
+      document.getElementById("details-step").toggleAttribute("aria-current", !reviewing);
+      document.getElementById("github-step").toggleAttribute("aria-current", reviewing);
+      document.getElementById(reviewing ? "github-step" : "details-step").setAttribute("aria-current", "step");
+      updateSubmissionSetupUI();
+      projectDialog.querySelector(".dialog-body").scrollTop = 0;
+    }
+
+    function openProjectDialog(mode = "add", originalId = null) {
+      if (projectDialog.open) saveProjectDraft();
+      else projectOpener = document.activeElement;
+      projectMode = mode;
+      projectOriginalId = originalId;
+      const target = mode === "edit" ? allDemos.find(demo => demo.id === originalId) : null;
+      const validTarget = mode === "add" ? !originalId : mode === "edit" && originalId &&
+        allDemos.filter(demo => demo.id === originalId).length === 1;
+      projectDraftKey = validTarget ? `${mode}:${originalId || "new"}` : null;
+      fillProjectFields(projectDrafts.get(projectDraftKey) || target || {});
+      projectHandoff = null;
+      showProjectErrors(validTarget ? {} : { _form: "The original project is missing or unknown. Close this form, reload the collection, and try again." });
+      document.getElementById("review-project").disabled = !validTarget;
+      document.getElementById("original-project").hidden = mode !== "edit";
+      document.getElementById("original-project-id").textContent = originalId || "(missing ID)";
+      document.getElementById("project-intro").textContent = mode === "edit"
+        ? "Propose changes to an existing project. Anyone can suggest an edit; a maintainer must review and approve it. The catalog is not changed here."
+        : "Register an existing GitHub repository, not source files. Review your details here, then sign in and submit on GitHub. A maintainer must approve the proposal before it appears in the hub.";
+      setProjectStep(false);
+      if (!projectDialog.open) projectDialog.showModal();
+      document.getElementById(validTarget ? "project-name" : "project-errors").focus();
+      checkSubmissionSetup();
+    }
+
+    function buildProjectHandoff(data, mode, originalId) {
+      if (!["add", "edit"].includes(mode) ||
+          (mode === "edit" && (!originalId || allDemos.filter(demo => demo.id === originalId).length !== 1)) ||
+          (mode === "add" && originalId)) throw new Error("A proposed edit must identify exactly one existing project.");
+      const kind = mode === "edit" ? "Update existing project" : "New project";
+      const title = `${mode === "edit" ? "Demo Update" : "Demo Submission"}: ${data.name}`;
+      const values = {
+        "Submission Type": kind, "Original Demo ID": originalId || "", "Demo Name": data.name,
+        "Description": data.description, "GitHub Repository": data.repositoryUrl,
+        "Demo Video": data.videoUrl, "Solution Area": data.solutionArea,
+        "Tags": data.tags.join(", "), "Demo Owner": data.owner
+      };
+      // YAML issue forms use their text-field IDs for prefills, not the Markdown body parameter.
+      const parameters = new URLSearchParams({
+        template: "submit-demo.yml", title, "submission-type": kind, "original-demo-id": originalId || "",
+        "demo-name": data.name, description: data.description, repository: data.repositoryUrl,
+        video: data.videoUrl, "solution-area": data.solutionArea, tags: data.tags.join(", "), owner: data.owner
+      });
+      const url = `https://github.com/gnnnort/CentralRepo/issues/new?${parameters}`;
+      if (url.length > 7500) throw new Error("Your prefilled link is too long. Shorten the description, video URL, or tags before continuing.");
+      const body = Object.entries(values).map(([label, value]) => `### ${label}\n\n${value || "_No response_"}`).join("\n\n");
+      return { url, body, title, values };
+    }
+
+    function updateSubmissionSetupUI() {
+      const titles = { checking: "Checking GitHub submission availability...", ready: "GitHub is ready for your proposal", blocked: "Maintainer setup is still needed", error: "GitHub setup could not be verified" };
+      document.getElementById("submission-setup").dataset.state = submissionSetup.state;
+      document.getElementById("submission-setup-title").textContent = titles[submissionSetup.state];
+      document.getElementById("submission-setup-message").textContent = submissionSetup.message;
+      document.getElementById("setup-checklist").hidden = submissionSetup.state === "ready";
+      const recheck = document.getElementById("recheck-submission");
+      recheck.hidden = submissionSetup.state === "checking";
+      recheck.disabled = submissionSetup.state === "checking";
+      const reviewing = !projectReview.hidden;
+      const link = document.getElementById("github-draft-link");
+      const ready = submissionSetup.state === "ready" && projectHandoff;
+      link.hidden = !reviewing || !ready;
+      if (ready) link.href = projectHandoff.url;
+      else link.removeAttribute("href");
+      const unavailable = document.getElementById("github-unavailable");
+      unavailable.hidden = !reviewing || Boolean(ready);
+      unavailable.textContent = submissionSetup.state === "checking" ? "Checking GitHub..." : "GitHub setup required";
+    }
+
+    function checkSubmissionSetup(force = false) {
+      if (submissionSetupRequest && !force) return submissionSetupRequest;
+      submissionSetup = { state: "checking", message: "Checking the public repository, matching submission files, and required labels. No issue is created." };
+      updateSubmissionSetupUI();
+      submissionSetupRequest = (async () => {
+        async function read(path, text = false) {
+          const response = await fetchWithTimeout(path ? `${submissionApi}/${path}` : submissionApi, {
+            headers: { Accept: text ? "application/vnd.github.raw+json" : "application/vnd.github+json" }, credentials: "omit", cache: "no-cache"
+          });
+          if (response.status === 404) return null;
+          if (!response.ok) throw new Error(response.status === 429 ||
+            (response.status === 403 && (response.headers.get("X-RateLimit-Remaining") === "0" || response.headers.has("Retry-After")))
+            ? "GitHub's public API rate limit was reached. Retry later; your draft is still here."
+            : `GitHub returned HTTP ${response.status}. Retry later; your draft is still here.`);
+          return text ? response.text() : response.json();
+        }
+        const repository = await read("");
+        if (!repository) throw new Error("The submission repository could not be accessed. GitHub sign-in or repository access may be required.");
+        if (typeof repository.has_issues !== "boolean") throw new Error("GitHub did not return valid repository setup information. Retry later; your draft is still here.");
+        if (!repository.has_issues) return { state: "blocked", message: "GitHub Issues is disabled for this repository. A maintainer must enable it before proposals can be sent. You can still review or copy your details." };
+        const [template, workflow, submissionLabel, approvedLabel] = await Promise.all([
+          read("contents/.github/ISSUE_TEMPLATE/submit-demo.yml", true),
+          read("contents/.github/workflows/add-approved-demo.yml", true),
+          read("labels/demo-submission"), read("labels/approved")
+        ]);
+        const missing = [];
+        if (!template?.includes("# website-submission-contract: 2") || !template.includes("id: original-demo-id")) missing.push("the matching GitHub submission template");
+        if (!workflow?.includes("# website-submission-contract: 2") || !workflow.includes("update_demo_catalog.py")) missing.push("the matching approval workflow");
+        if (!submissionLabel) missing.push("the demo-submission label");
+        if (!approvedLabel) missing.push("the approved label");
+        return missing.length ? { state: "blocked", message: `A maintainer still needs to publish or configure ${missing.join(", ")}. No proposal has been sent; you can review or copy the prepared details.` }
+          : { state: "ready", message: "Continue to GitHub to review and submit the prefilled issue. Opening the link does not submit or publish anything. A maintainer must still approve your proposal." };
+      })().catch(error => {
+        console.warn("GitHub submission setup could not be verified:", error);
+        return { state: "error", message: error.name === "AbortError"
+          ? "GitHub took too long to respond. Retry later; your draft is still here."
+          : error instanceof TypeError ? "GitHub could not be reached. Check your connection or retry later; your draft is still here." : error.message };
+      }).then(state => {
+        submissionSetup = state;
+        updateSubmissionSetupUI();
+        return state;
+      });
+      return submissionSetupRequest;
+    }
+
+    function externalURL(value) {
+      try {
+        const url = new URL(value);
+        return ["https:", "http:"].includes(url.protocol) ? url : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function parseRepository(value) {
+      const url = externalURL(value);
+      const result = { href: url ? url.href : null, key: null };
+      if (!url || url.hostname.toLowerCase() !== "github.com") return result;
+      const [owner, repository] = url.pathname.split("/").filter(Boolean);
+      const name = (repository || "").replace(/\.git$/i, "");
+      if (!/^[a-z0-9][a-z0-9-]*$/i.test(owner || "") || !/^[a-z0-9_.-]+$/i.test(name)) return result;
+      result.key = `${owner}/${name}`.toLowerCase();
+      return result;
+    }
+
+    async function fetchWithTimeout(url, options = {}) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12000);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    function readCachedDate(key) {
+      try {
+        const raw = localStorage.getItem(cachePrefix + key);
+        if (!raw) return null;
+        const cached = JSON.parse(raw);
+        if (!cached || typeof cached.updatedAt !== "string" ||
+            !Number.isFinite(Date.parse(cached.updatedAt)) ||
+            !Number.isFinite(cached.checkedAt)) {
+          console.warn("Ignoring invalid cached repository metadata:", key);
+          return null;
+        }
+        const age = Date.now() - cached.checkedAt;
+        return age >= 0 && age < cacheDuration ? cached : null;
+      } catch (error) {
+        console.warn("Repository date cache could not be read:", error);
+        return null;
+      }
+    }
+
+    function cacheDate(key, state) {
+      try {
+        localStorage.setItem(cachePrefix + key, JSON.stringify({
+          updatedAt: state.updatedAt, checkedAt: state.checkedAt
+        }));
+      } catch (error) {
+        console.warn("Repository date could not be cached:", error);
+      }
+    }
+
+    async function loadRepositoryDate(key) {
+      const cached = readCachedDate(key);
+      if (cached) {
+        repositoryDates.set(key, { status: "ready", ...cached });
+        return;
+      }
+      if (rateLimitReason) {
+        repositoryDates.set(key, { status: "rate-limited", reason: rateLimitReason });
+        return;
+      }
+      try {
+        const response = await fetchWithTimeout(`https://api.github.com/repos/${key}`, {
+          headers: { Accept: "application/vnd.github+json" }, credentials: "omit"
+        });
+        if (!response.ok) {
+          let reason = `GitHub metadata is unavailable (HTTP ${response.status}). Try again later.`;
+          let status = "unavailable";
+          let errorMessage = "";
+          if (response.status === 403) {
+            try {
+              const details = await response.json();
+              errorMessage = typeof details?.message === "string" ? details.message : "";
+            } catch (error) {
+              console.warn("GitHub metadata error response could not be read:", key, error);
+            }
+          }
+          if (response.status === 404) {
+            reason = "This repository may be private, removed, or unavailable on GitHub.";
+          } else if (response.status === 429 ||
+              (response.status === 403 && (response.headers.get("X-RateLimit-Remaining") === "0" ||
+                response.headers.has("Retry-After") || /rate limit|abuse detection/i.test(errorMessage)))) {
+            status = "rate-limited";
+            reason = "GitHub's public API rate limit has been reached. Try again later.";
+            rateLimitReason = reason;
+          } else if (response.status === 403) {
+            reason = "GitHub denied public access to this repository's metadata.";
+          }
+          console.warn("Repository date unavailable:", key, response.status);
+          repositoryDates.set(key, { status, reason });
+          return;
+        }
+        const metadata = await response.json();
+        if (typeof metadata.updated_at !== "string" || !Number.isFinite(Date.parse(metadata.updated_at))) {
+          throw new Error("GitHub did not provide a valid updated_at timestamp.");
+        }
+        const state = { status: "ready", updatedAt: metadata.updated_at, checkedAt: Date.now() };
+        repositoryDates.set(key, state);
+        cacheDate(key, state);
+      } catch (error) {
+        console.warn("Repository metadata could not be loaded:", key, error);
+        const reason = error.name === "AbortError"
+          ? "GitHub took too long to respond. Try again later."
+          : "A repository update date could not be retrieved from GitHub. Check your connection or try again later.";
+        repositoryDates.set(key, { status: "unavailable", reason });
+      }
+    }
+
+    function repositoryDateMarkup(repository) {
+      const state = repository.key ? repositoryDates.get(repository.key) : null;
+      const label = '<span class="meta-label">Repo updated</span>';
+      if (state && state.status === "ready") {
+        const title = `Source: GitHub repository updated_at. Checked ${new Date(state.checkedAt).toLocaleString("en-SG", { timeZone: "Asia/Singapore" })} SGT; cached for up to one hour.`;
+        return `${label}<span class="date-value">${calendarIcon}<time datetime="${escapeHTML(state.updatedAt)}" title="${escapeHTML(title)}">${escapeHTML(dateFormatter.format(new Date(state.updatedAt)))}</time></span>`;
+      }
+      if (repository.key && (!state || state.status === "loading")) {
+        return `${label}<span class="date-value">Checking GitHub...</span>`;
+      }
+      const reason = state ? state.reason : "Dates are available for public GitHub repositories only.";
+      const text = state && state.status === "rate-limited" ? "Rate limited" : "Date unavailable";
+      return `${label}<span class="date-value date-unavailable" title="${escapeHTML(reason)}">${calendarIcon}${text}<span class="sr-only">. ${escapeHTML(reason)}</span></span>`;
+    }
+
+    function updateMetadataStatus() {
+      const keys = [...new Set(allDemos.map(demo => demo.repository.key).filter(Boolean))];
+      const pending = keys.some(key => repositoryDates.get(key)?.status === "loading");
+      const unavailable = keys.filter(key => {
+        const state = repositoryDates.get(key);
+        return state && state.status !== "ready" && state.status !== "loading";
+      }).length + allDemos.filter(demo => !demo.repository.key).length;
+      metadataStatus.textContent = pending ? "Checking repository dates..."
+        : unavailable ? `${unavailable} repository ${unavailable === 1 ? "date" : "dates"} unavailable`
+        : "Repository dates from GitHub";
+      metadataStatus.dataset.state = unavailable ? "partial" : "ready";
+    }
+
+    async function loadRepositoryDates() {
+      const keys = [...new Set(allDemos.map(demo => demo.repository.key).filter(Boolean))];
+      keys.forEach(key => repositoryDates.set(key, { status: "loading" }));
+      updateMetadataStatus();
+      let next = 0;
+      async function worker() {
+        while (next < keys.length) {
+          const key = keys[next++];
+          await loadRepositoryDate(key);
+          document.querySelectorAll("[data-repo-key]").forEach(element => {
+            if (element.dataset.repoKey === key) element.innerHTML = repositoryDateMarkup({ key });
+          });
+          updateMetadataStatus();
+        }
+      }
+      await Promise.all(Array.from({ length: Math.min(3, keys.length) }, worker));
+    }
 
     function renderDemos(demos) {
-
-      demoContainer.innerHTML = "";
-
-
-      /*
-        Update result count.
-      */
-
       const count = demos.length;
-
-      resultCount.textContent =
-        `${count} ${count === 1 ? "demo" : "demos"} found`;
-
-
-      /*
-        No results.
-      */
-
-      if (count === 0) {
-
-        demoContainer.innerHTML = `
-          <div class="message">
-            <strong>No demos found.</strong>
-            <p>
-              Try changing your search or solution-area filter.
-            </p>
-          </div>
-        `;
-
+      resultCount.textContent = `${count} ${count === 1 ? "demo" : "demos"} found`;
+      clearFiltersButton.disabled = searchInput.value === "" && solutionFilter.value === "all";
+      if (!count) {
+        demoContainer.innerHTML = allDemos.length
+          ? `<div class="state-panel"><span class="state-icon">${sparkIcon}</span><h3>No demos found. Keep exploring.</h3><p>Try a different search or solution area. Your next spark might be one filter away.</p><button class="button" type="button" data-action="reset">Clear all filters</button></div>`
+          : `<div class="state-panel"><span class="state-icon">${sparkIcon}</span><h3>Space for the next big idea.</h3><p>There are no demos in the collection yet. Check back for new ideas from the community.</p></div>`;
         return;
-
       }
-
-
-      /*
-        Build each demo card.
-      */
-
-      demos.forEach(demo => {
-
-        const card =
-          document.createElement("div");
-
-        card.className = "demo-card";
-
-
-        /*
-          Tags
-        */
-
-        let tagsHTML = "";
-
-        if (Array.isArray(demo.tags)) {
-
-          tagsHTML = demo.tags
-            .map(
-              tag =>
-                `<span class="tag">${escapeHTML(tag)}</span>`
-            )
-            .join("");
-
-        }
-
-
-        /*
-          Optional video link
-        */
-
-        let videoButton = "";
-
-        if (demo.videoUrl) {
-
-          videoButton = `
-            <a
-              class="button video-link"
-              href="${escapeHTML(demo.videoUrl)}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Watch Demo
-            </a>
-          `;
-
-        }
-
-
-        /*
-          Card
-        */
-
-        card.innerHTML = `
-
-          <span class="solution-area">
-            ${escapeHTML(demo.solutionArea)}
-          </span>
-
-          <h2>
-            ${escapeHTML(demo.name)}
-          </h2>
-
-          <p class="description">
-            ${escapeHTML(demo.description)}
-          </p>
-
-          <div class="owner">
-            Owner: ${escapeHTML(demo.owner)}
+      demoContainer.innerHTML = demos.map(demo => {
+        const owner = demo.owner || "STU community";
+        const tags = Array.isArray(demo.tags) ? demo.tags : [];
+        const video = externalURL(demo.videoUrl);
+        const repository = demo.repository;
+        const repositoryAction = repository.href
+          ? `<a class="button repo-link" href="${escapeHTML(repository.href)}" target="_blank" rel="noopener noreferrer">View repository ${arrowIcon}<span class="sr-only">: ${escapeHTML(demo.name)} (opens in a new tab)</span></a>`
+          : '<span class="button repo-link disabled-link">Repository unavailable</span>';
+        return `<article class="demo-card">
+          <div class="card-top"><span class="card-icon" data-area="${escapeHTML(demo.solutionArea)}">${demo.solutionArea === "Azure" ? cloudIcon : sparkIcon}</span><span class="solution-area">${escapeHTML(demo.solutionArea || "Community")}</span></div>
+          <h3>${repository.href ? `<a href="${escapeHTML(repository.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(demo.name)}<span class="sr-only"> (opens in a new tab)</span></a>` : escapeHTML(demo.name)}</h3>
+          <p class="description">${escapeHTML(demo.description)}</p>
+          <div class="tags" aria-label="Technologies and tags">${tags.map(tag => `<span class="tag">${escapeHTML(tag)}</span>`).join("")}</div>
+          <div class="card-bottom">
+            <div class="card-meta">
+              <div class="owner"><span class="avatar" aria-hidden="true">${escapeHTML(String(owner).charAt(0).toUpperCase())}</span><span><span class="meta-label">Shared by</span><span class="owner-name">${escapeHTML(owner)}</span></span></div>
+              <div class="repo-date" data-repo-key="${escapeHTML(repository.key || "")}">${repositoryDateMarkup(repository)}</div>
+            </div>
+            <div class="actions">${repositoryAction}${video ? `<a class="button video-link" href="${escapeHTML(video.href)}" target="_blank" rel="noopener noreferrer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>Watch demo<span class="sr-only">: ${escapeHTML(demo.name)} (opens in a new tab)</span></a>` : ""}</div>
+            <button class="edit-project" type="button" data-action="edit" data-demo-id="${escapeHTML(demo.id || "")}" aria-haspopup="dialog"${demo.id ? "" : ' disabled title="This project is missing a stable catalog ID."'}>Edit project ${arrowIcon}<span class="sr-only">: ${escapeHTML(demo.name)} (propose changes for approval)</span></button>
           </div>
-
-          <div class="tags">
-            ${tagsHTML}
-          </div>
-
-          <div class="actions">
-
-            <a
-              class="button repo-link"
-              href="${escapeHTML(demo.repositoryUrl)}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View Repository
-            </a>
-
-            ${videoButton}
-
-          </div>
-
-        `;
-
-
-        demoContainer.appendChild(card);
-
-      });
-
+        </article>`;
+      }).join("");
     }
-
-
-    /*
-      Apply search + solution-area
-      filtering together.
-    */
 
     function filterDemos() {
-
-      const query =
-        searchInput.value
-          .trim()
-          .toLowerCase();
-
-
-      const selectedArea =
-        solutionFilter.value;
-
-
-      const filteredDemos =
-        allDemos.filter(demo => {
-
-
-          /*
-            Solution area match
-          */
-
-          const matchesArea =
-            selectedArea === "all" ||
-            demo.solutionArea === selectedArea;
-
-
-          /*
-            Build searchable text from
-            several fields.
-          */
-
-          const searchableText = [
-
-            demo.name,
-            demo.description,
-            demo.solutionArea,
-            demo.owner,
-
-            ...(Array.isArray(demo.tags)
-              ? demo.tags
-              : [])
-
-          ]
-            .filter(Boolean)
-            .join(" ")
-            .toLowerCase();
-
-
-          /*
-            Search match
-          */
-
-          const matchesSearch =
-            query === "" ||
-            searchableText.includes(query);
-
-
-          return matchesArea && matchesSearch;
-
-        });
-
-
-      renderDemos(filteredDemos);
-
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedArea = solutionFilter.value;
+      renderDemos(allDemos.filter(demo => {
+        const searchableText = [demo.name, demo.description, demo.solutionArea, demo.owner,
+          ...(Array.isArray(demo.tags) ? demo.tags : [])].filter(Boolean).join(" ").toLowerCase();
+        return (selectedArea === "all" || demo.solutionArea === selectedArea) && searchableText.includes(query);
+      }));
     }
 
+    function resetFilters() {
+      searchInput.value = "";
+      solutionFilter.value = "all";
+      filterDemos();
+      searchInput.focus();
+    }
 
-    /*
-      Search immediately as the
-      user types.
-    */
-
-    searchInput.addEventListener(
-      "input",
-      filterDemos
-    );
-
-
-    /*
-      Refilter when Solution Area
-      changes.
-    */
-
-    solutionFilter.addEventListener(
-      "change",
-      filterDemos
-    );
-
-
-    /*
-      Clear filters.
-    */
-
-    clearFiltersButton.addEventListener(
-      "click",
-      () => {
-
-        searchInput.value = "";
-
-        solutionFilter.value = "all";
-
-        renderDemos(allDemos);
-
-        searchInput.focus();
-
+    async function loadDemos() {
+      searchInput.disabled = true;
+      solutionFilter.disabled = true;
+      clearFiltersButton.disabled = true;
+      demoContainer.setAttribute("aria-busy", "true");
+      resultCount.textContent = "Loading demos...";
+      metadataStatus.textContent = "Repository dates from GitHub";
+      metadataStatus.dataset.state = "ready";
+      demoContainer.innerHTML = '<div class="state-panel" role="status"><span class="state-icon"><span class="spinner"></span></span><h3>A little inspiration is on its way.</h3><p>Loading demos from the community collection...</p></div>';
+      let demos;
+      try {
+        const response = await fetchWithTimeout("catalog/demos.json", { cache: "no-cache" });
+        if (!response.ok) throw new Error(`Demo catalogue returned HTTP ${response.status}.`);
+        demos = await response.json();
+        if (!Array.isArray(demos) || demos.some(demo => !demo || typeof demo !== "object" ||
+            typeof demo.name !== "string" || typeof demo.repositoryUrl !== "string")) {
+          throw new Error("The demo catalogue must contain an array of demos with names and repository URLs.");
+        }
+      } catch (error) {
+        console.error("Unable to load demo catalogue:", error);
+        allDemos = [];
+        resultCount.textContent = "Unable to load demos";
+        metadataStatus.textContent = "Repository dates are unavailable";
+        demoContainer.setAttribute("aria-busy", "false");
+        demoContainer.innerHTML = '<div class="state-panel" role="alert"><span class="state-icon">' + cloudIcon + '</span><h3>A small detour. We could not load the demos.</h3><p>Check your connection and try again. If this continues, the community catalogue may be temporarily unavailable.</p><button class="button" type="button" data-action="retry">Try again</button></div>';
+        return;
       }
-    );
-
-
-    /*
-      Load demo catalogue.
-    */
-
-    fetch("catalog/demos.json")
-
-      .then(response => {
-
-        if (!response.ok) {
-
-          throw new Error(
-            "Unable to load demo catalogue."
-          );
-
-        }
-
-        return response.json();
-
-      })
-
-      .then(demos => {
-
-        if (!Array.isArray(demos)) {
-
-          throw new Error(
-            "Demo catalogue must be an array."
-          );
-
-        }
-
-
-        allDemos = demos;
-
-
-        /*
-          Build filters from actual
-          catalogue values.
-        */
-
-        populateSolutionAreas(allDemos);
-
-
-        /*
-          Initial render.
-        */
-
-        renderDemos(allDemos);
-
-      })
-
-      .catch(error => {
-
-        console.error(error);
-
-
-        resultCount.textContent =
-          "Unable to load demos";
-
-
-        demoContainer.innerHTML = `
-          <div class="message">
-            <strong>Unable to load demos.</strong>
-
-            <p>
-              Please check catalog/demos.json.
-            </p>
-          </div>
-        `;
-
+      allDemos = demos.map(demo => ({ ...demo, repository: parseRepository(demo.repositoryUrl) }));
+      repositoryDates.clear();
+      rateLimitReason = "";
+      const previousArea = solutionFilter.value;
+      const areas = [...new Set(allDemos.map(demo => demo.solutionArea).filter(Boolean))].sort();
+      solutionFilter.innerHTML = '<option value="all">All solution areas</option>';
+      areas.forEach(area => {
+        const option = document.createElement("option");
+        option.value = area;
+        option.textContent = area;
+        solutionFilter.appendChild(option);
       });
+      if (areas.includes(previousArea)) solutionFilter.value = previousArea;
+      searchInput.disabled = false;
+      solutionFilter.disabled = false;
+      demoContainer.setAttribute("aria-busy", "false");
+      document.getElementById("collection-summary").textContent =
+        `${allDemos.length} ${allDemos.length === 1 ? "demo" : "demos"}. A world of possibility.`;
+      filterDemos();
+      await loadRepositoryDates();
+    }
 
+    searchInput.addEventListener("input", filterDemos);
+    solutionFilter.addEventListener("change", filterDemos);
+    clearFiltersButton.addEventListener("click", resetFilters);
+    demoContainer.addEventListener("click", event => {
+      const control = event.target.closest("[data-action]");
+      const action = control?.dataset.action;
+      if (action === "reset") resetFilters();
+      if (action === "retry") loadDemos();
+      if (action === "edit") openProjectDialog("edit", control.dataset.demoId);
+    });
+    document.getElementById("add-project").addEventListener("click", () => openProjectDialog());
+    projectDialog.querySelectorAll("[data-close-project]").forEach(button =>
+      button.addEventListener("click", () => projectDialog.close()));
+    projectDialog.addEventListener("close", () => {
+      saveProjectDraft();
+      projectHandoff = null;
+      (projectOpener?.isConnected ? projectOpener : document.getElementById("add-project")).focus();
+    });
+    document.getElementById("recheck-submission").addEventListener("click", () => checkSubmissionSetup(true));
+    document.getElementById("back-to-project").addEventListener("click", () => {
+      projectHandoff = null;
+      setProjectStep(false);
+      document.getElementById("project-name").focus();
+    });
+    document.getElementById("project-errors").addEventListener("click", event => {
+      const link = event.target.closest("a");
+      if (link) {
+        event.preventDefault();
+        document.getElementById(link.hash.slice(1)).focus();
+      }
+    });
+    projectForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const { data, errors } = validateProjectFields(readProjectFields(), projectMode, projectOriginalId);
+      if (!Object.keys(errors).length) {
+        try { projectHandoff = buildProjectHandoff(data, projectMode, projectOriginalId); }
+        catch (error) { errors._form = error.message; }
+      }
+      showProjectErrors(errors);
+      if (Object.keys(errors).length) {
+        document.getElementById("project-errors").focus();
+        return;
+      }
+      fillProjectFields(data);
+      saveProjectDraft();
+      document.getElementById("proposal-summary").innerHTML = Object.entries(projectHandoff.values)
+        .filter(([label, value]) => value || label === "Demo Video")
+        .map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value || "Not provided")}</dd></div>`).join("");
+      document.getElementById("proposal-markdown").value = projectHandoff.body;
+      setProjectStep(true);
+      document.getElementById("back-to-project").focus();
+    });
+    loadDemos();
   </script>
-
 </body>
-
 </html>

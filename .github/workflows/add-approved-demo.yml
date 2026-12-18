@@ -1,4 +1,5 @@
-name: Add Approved Demo
+# website-submission-contract: 2
+name: Apply Approved Demo
 
 on:
   issues:
@@ -24,98 +25,7 @@ jobs:
       - name: Extract demo information and update catalog
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-        run: |
-          python3 <<'PY'
-          import json
-          import os
-          import re
-
-          body = os.environ["ISSUE_BODY"]
-
-          def get_field(label):
-              pattern = rf"### {re.escape(label)}\s*\n+(.+?)(?=\n+### |\Z)"
-              match = re.search(pattern, body, re.DOTALL)
-
-              if not match:
-                  return ""
-
-              value = match.group(1).strip()
-
-              if value == "_No response_":
-                  return ""
-
-              return value
-
-          name = get_field("Demo Name")
-          description = get_field("Description")
-          repository_url = get_field("GitHub Repository")
-          video_url = get_field("Demo Video")
-          solution_area = get_field("Solution Area")
-          tags_text = get_field("Tags")
-          owner = get_field("Demo Owner")
-
-          if not name:
-              raise ValueError("Demo Name is missing.")
-
-          if not repository_url:
-              raise ValueError("GitHub Repository is missing.")
-
-          tags = [
-              tag.strip()
-              for tag in tags_text.split(",")
-              if tag.strip()
-          ]
-
-          demo_id = re.sub(
-              r"[^a-z0-9]+",
-              "-",
-              name.lower()
-          ).strip("-")
-
-          catalog_path = "catalog/demos.json"
-
-          with open(catalog_path, "r", encoding="utf-8") as file:
-              demos = json.load(file)
-
-          if any(demo.get("id") == demo_id for demo in demos):
-              raise ValueError(
-                  f"A demo with id '{demo_id}' already exists."
-              )
-
-          if any(
-              demo.get("repositoryUrl") == repository_url
-              for demo in demos
-          ):
-              raise ValueError(
-                  "This repository already exists in the catalog."
-              )
-
-          new_demo = {
-              "id": demo_id,
-              "name": name,
-              "description": description,
-              "solutionArea": solution_area,
-              "repositoryUrl": repository_url,
-              "videoUrl": video_url,
-              "tags": tags,
-              "owner": owner
-          }
-
-          demos.append(new_demo)
-
-          with open(catalog_path, "w", encoding="utf-8") as file:
-              json.dump(
-                  demos,
-                  file,
-                  indent=2,
-                  ensure_ascii=False
-              )
-
-              file.write("\n")
-
-          print(f"Added demo: {name}")
-          PY
+        run: python3 .github/scripts/update_demo_catalog.py
 
       - name: Commit catalog update
         run: |
@@ -129,7 +39,7 @@ jobs:
             exit 0
           fi
 
-          git commit -m "Add approved demo from issue #${{ github.event.issue.number }}"
+          git commit -m "Apply approved demo submission #${{ github.event.issue.number }}"
           git push
 
       - name: Comment on issue
@@ -137,4 +47,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh issue comment "${{ github.event.issue.number }}" \
-            --body "Demo approved and added to the STU Demo Hub catalog."
+            --body "Approved project submission applied to the STU Demo Hub catalog."
